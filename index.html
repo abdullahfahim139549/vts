@@ -1,0 +1,2138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Vehicle Tracking System</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#2563eb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Vehicle Tracker">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="description" content="A comprehensive vehicle tracking system for CNG and other vehicles">
+    
+    <!-- PWA Icons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiB2aWV3Qm94PSIwIDAgMTkyIDE5MiI+PHJlY3QgeD0iNDgiIHk9IjQ4IiB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHJ4PSIxMiIgZmlsbD0iIzI1NjNlYiIvPjx0ZXh0IHg9IjQ4IiB5PSI2NCIgZmlsbD0iI3doaXRlIiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5WZWhpY2xlPC90ZXh0Pjwvc3ZnPg==">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiB2aWV3Qm94PSIwIDAgMTkyIDE5MiI+PHJlY3QgeD0iNDgiIHk9IjQ4IiB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHJ4PSIxMiIgZmlsbD0iIzI1NjNlYiIvPjx0ZXh0IHg9IjQ4IiB5PSI2NCIgZmlsbD0iI3doaXRlIiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5WZWhpY2xlPC90ZXh0Pjwvc3ZnPg==">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiVmVoaWNsZSBUcmFja2luZyBTeXN0ZW0iLCJzaG9ydF9uYW1lIjoiVmVoaWNsZVRyYWNrZXIiLCJkZXNjcmlwdGlvbiI6IkEgY29tcHJlaGVuc2l2ZSB2ZWhpY2xlIHRyYWNraW5nIHN5c3RlbSBmb3IgQ05HIGFuZCBvdGhlciB2ZWhpY2xlcyIsInN0YXJ0X3VybCI6Ii8iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjZmZmZmZmIiwidGhlbWVfY29sb3IiOiIjMjU2M2ViIiwib3JpZW50YXRpb24iOiJwb3J0cmFpdCIsImljb25zIjpbeyJzcmMiOiJkYXRhOmltYWdlL3N2Zyt4bWw7YmFzZTY0LFBITjJaeUI0Yld4dWN6MGlhSFIwY0RvdkwzZDNkeTUzTXk1dmNtY3ZNakF3TUM5emRtY2lJSGRwWkhSb1BTSXhPVElpSUdobGFXZG9kRDBpTVRreUlpQjJhV1YzUW05NFBTSXdJREFnTVRreUlERTVNaUkrUEhKbFkzUWdlRDBpTkRnaUlIazlJalE0SWlCM2FXUjBhRDBpT1RZaUlHaGxhV2RvZEQwaU9UWWlJSEo0UFNJeE1pSWdabWxzYkQwaUl6STFOak5sWWlJdlBqeDBaWGgwSUhnOUlqUTRJaUI1UFNJMk5DSWdabWxzYkQwaUkzZG9hWFJsSWlCbWIyNTBMWE5wZW1VOUlqRTBJaUIwWlhoMExXRnVZMmh2Y2owaWJXbGtaR3hsSWo1V1pXaHBZMnhsUEM5MFpYaDBQand2YzNablBnPT0iLCJzaXplcyI6IjE5MngxOTIiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCIsInB1cnBvc2UiOiJtYXNrYWJsZSJ9LHsic3JjIjoiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNpSUhkcFpIUm9QU0kxTVRJaUlHaGxhV2RvZEQwaU5URXlJaUIyYVdWM1FtOTRQU0l3SURBZ05URXlJRFV4TWlJK1BISmxZM1FnZUQwaU1USTRJaUI1UFNJeE1qZ2lJSGRwWkhSb1BTSTFNVElpSUdobGFXZG9kRDBpTlRFeUlpQnllRDBpTWpRaUlHWnBiR3c5SWlNeU5UWXpaV0lpTHo0OGRHVjRkQ0I0UFNJeE1qZ2lJSGs5SWpFM01pSWdabWxzYkQwaUkzZG9hWFJsSWlCbWIyNTBMWE5wZW1VOUlqSTRJaUIwWlhoMExXRnVZMmh2Y2owaWJXbGtaR3hsSWo1V1pXaHBZMnhsUEM5MFpYaDBQand2YzNablBnPT0iLCJzaXplcyI6IjUxMng1MTIiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCIsInB1cnBvc2UiOiJhbnkifV0sImNhdGVnb3JpZXMiOlsidHJhbnNwb3J0YXRpb24iLCJ1dGlsaXRpZXMiXSwibGFuZyI6ImVuLVVTIiwiZGlyIjoibHRyIn0=">
+
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .bengali-text {
+            font-family: "Noto Sans Bengali", sans-serif;
+        }
+
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease-out;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-top: 5px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: white;
+            font-size: 1.8rem;
+            margin-top: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .loading-subtext {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+            text-align: center;
+        }
+
+        /* Registration Screen */
+        .registration-screen {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e0f2fe 0%, #e8f5e8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .registration-container {
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .registration-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .card-header {
+            text-align: center;
+            padding: 2.5rem 2rem 1.5rem;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            position: relative;
+        }
+
+        .card-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .card-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-title i {
+            margin-right: 0.75rem;
+            font-size: 2rem;
+        }
+
+        .card-description {
+            opacity: 0.95;
+            font-size: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-content {
+            padding: 2.5rem;
+        }
+
+        .registration-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #374151;
+            font-size: 0.95rem;
+        }
+
+        .form-input {
+            padding: 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: white;
+            font-family: inherit;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f8fafc;
+            color: #475569;
+            border: 2px solid #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+
+        .btn-small {
+            padding: 0.75rem 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-text {
+            background: transparent;
+            color: #64748b;
+            padding: 0.5rem;
+        }
+
+        .btn-loading {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        .developer-credit {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        /* Main App */
+        .main-app {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation */
+        .app-nav {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 4.5rem;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-left: 2rem;
+        }
+
+        .nav-item {
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-input {
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            width: 250px;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+        }
+
+        .notification-btn {
+            position: relative;
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            color: #64748b;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .notification-btn:hover {
+            color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 0.25rem;
+            right: 0.25rem;
+            background: #ef4444;
+            color: white;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.4rem;
+            border-radius: 10px;
+            min-width: 1.2rem;
+            text-align: center;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            background: #f8fafc;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .user-menu:hover {
+            background: #f1f5f9;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .user-name {
+            font-weight: 500;
+            color: #374151;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            width: 100%;
+        }
+
+        /* Dashboard Cards */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f1f5f9;
+            transition: all 0.3s;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-icon.blue { background: linear-gradient(135deg, #3b82f6, #2563eb); color: white; }
+        .card-icon.green { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+        .card-icon.yellow { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; }
+        .card-icon.red { background: linear-gradient(135deg, #ef4444, #dc2626); color: white; }
+
+        .card-title {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .card-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-change {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .card-change.positive { color: #059669; }
+        .card-change.negative { color: #dc2626; }
+
+        /* Time Card */
+        .time-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .time-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .time-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .time-icon {
+            font-size: 2rem;
+            opacity: 0.9;
+        }
+
+        .time-details h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .time-details p {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        /* Tabs */
+        .tabs-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            border: 1px solid #f1f5f9;
+        }
+
+        .tabs-list {
+            display: flex;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .tab-trigger {
+            flex: 1;
+            padding: 1.25rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #64748b;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            position: relative;
+        }
+
+        .tab-trigger.active {
+            background: white;
+            color: #2563eb;
+        }
+
+        .tab-trigger.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        }
+
+        .tab-trigger:hover:not(.active) {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 2rem;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Vehicles Grid */
+        .vehicles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .vehicle-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vehicle-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        }
+
+        .vehicle-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+            border-color: #2563eb;
+        }
+
+        .vehicle-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.25rem;
+        }
+
+        .vehicle-number {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .vehicle-route {
+            font-size: 0.95rem;
+            color: #64748b;
+            line-height: 1.4;
+        }
+
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-running { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+        .status-scheduled { background: linear-gradient(135deg, #10b981, #059669); }
+        .status-delayed { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .status-completed { background: linear-gradient(135deg, #6b7280, #4b5563); }
+
+        .vehicle-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            font-size: 0.95rem;
+            color: #64748b;
+            padding: 0.75rem;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+
+        .driver-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .driver-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #475569;
+            overflow: hidden;
+            border: 2px solid white;
+        }
+
+        .driver-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .driver-details {
+            flex: 1;
+        }
+
+        .driver-name {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.25rem;
+            font-size: 1rem;
+        }
+
+        .driver-mobile {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        /* Drivers Grid */
+        .drivers-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .drivers-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #1e293b;
+        }
+
+        .drivers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .driver-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .driver-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+
+        .driver-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+            border-color: #10b981;
+        }
+
+        .driver-card-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #475569;
+            margin: 0 auto 1.5rem;
+            overflow: hidden;
+            border: 4px solid white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .driver-card-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .driver-card-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .driver-card-vehicle {
+            font-size: 0.95rem;
+            color: #64748b;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .driver-card-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            text-align: left;
+        }
+
+        .driver-info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+            color: #64748b;
+            padding: 0.75rem;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+
+        .driver-info-item i {
+            width: 20px;
+            color: #94a3b8;
+            text-align: center;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #1e293b;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transition: all 0.4s ease;
+            max-width: 400px;
+            transform: translateX(100%);
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success { 
+            background: linear-gradient(135deg, #059669, #047857); 
+            border-left: 4px solid #10b981;
+        }
+        .toast.error { 
+            background: linear-gradient(135deg, #dc2626, #b91c1c); 
+            border-left: 4px solid #ef4444;
+        }
+        .toast.info { 
+            background: linear-gradient(135deg, #2563eb, #1d4ed8); 
+            border-left: 4px solid #3b82f6;
+        }
+
+        .toast-content {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .toast-icon {
+            font-size: 1.5rem;
+        }
+
+        .toast-text {
+            flex: 1;
+        }
+
+        .toast-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.25rem;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+
+        .toast-close:hover {
+            opacity: 1;
+        }
+
+        /* PWA Install Prompt */
+        .install-prompt {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            right: 2rem;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(37, 99, 235, 0.3);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+
+        .install-prompt.show {
+            transform: translateY(0);
+        }
+
+        .install-content {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex: 1;
+        }
+
+        .install-content i {
+            font-size: 1.5rem;
+        }
+
+        .install-text {
+            flex: 1;
+        }
+
+        .install-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .install-description {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Notification Panel */
+        .notification-panel {
+            position: fixed;
+            top: 4.5rem;
+            right: 1rem;
+            width: 350px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            border: 1px solid #e2e8f0;
+            z-index: 1000;
+            transform: translateY(-10px);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .notification-panel.show {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .notification-header {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .notification-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .notification-item {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #f1f5f9;
+            transition: background 0.2s;
+        }
+
+        .notification-item:hover {
+            background: #f8fafc;
+        }
+
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+
+        .notification-title {
+            font-weight: 500;
+            color: #1e293b;
+            margin-bottom: 0.25rem;
+        }
+
+        .notification-message {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 0.5rem;
+        }
+
+        .notification-time {
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        /* Utility Classes */
+        .hidden { display: none !important; }
+        .fade-out { opacity: 0; pointer-events: none; }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .search-input {
+                width: 200px;
+            }
+
+            .user-name {
+                display: none;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+
+            .vehicles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .drivers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .time-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .drivers-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .toast {
+                left: 1rem;
+                right: 1rem;
+                bottom: 1rem;
+            }
+
+            .install-prompt {
+                left: 1rem;
+                right: 1rem;
+                bottom: 1rem;
+            }
+
+            .notification-panel {
+                left: 1rem;
+                right: 1rem;
+                width: auto;
+            }
+        }
+
+        /* Android Specific */
+        @media screen and (max-width: 480px) and (-webkit-min-device-pixel-ratio: 2) {
+            .form-input {
+                min-height: 48px;
+                font-size: 16px;
+            }
+
+            .btn {
+                min-height: 48px;
+                padding: 12px 16px;
+            }
+
+            .registration-card {
+                margin: 0.5rem;
+            }
+
+            .card-content {
+                padding: 1.5rem;
+            }
+
+            .main-content {
+                padding: 1rem 0.75rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .vehicle-card, .driver-card, .dashboard-card {
+            animation: slideIn 0.4s ease-out;
+        }
+
+        .notification-badge {
+            animation: pulse 2s infinite;
+        }
+
+        /* Print Styles */
+        @media print {
+            .app-nav, .install-prompt, .toast, .notification-panel {
+                display: none;
+            }
+            .main-content {
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Vehicle Tracking System</div>
+        <div class="loading-subtext">Initializing PWA...</div>
+    </div>
+
+    <!-- Registration Screen -->
+    <div id="registrationScreen" class="registration-screen hidden">
+        <div class="registration-container">
+            <div class="registration-card">
+                <div class="card-header">
+                    <h1 class="card-title">
+                        <i class="fas fa-car"></i>
+                        Vehicle Tracking System
+                    </h1>
+                    <p class="card-description">Register to access the comprehensive vehicle tracking system</p>
+                </div>
+                <div class="card-content">
+                    <form id="registrationForm" class="registration-form">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" name="firstName" required class="form-input" placeholder="Enter your first name">
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" name="lastName" required class="form-input" placeholder="Enter your last name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required class="form-input" placeholder="Enter your email address">
+                        </div>
+                        <div class="form-group">
+                            <label for="mobile">Mobile Number</label>
+                            <input type="tel" id="mobile" name="mobile" required class="form-input" placeholder="Enter your mobile number">
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <span class="btn-text">
+                                <i class="fas fa-user-plus"></i>
+                                Register Now
+                            </span>
+                            <span class="btn-loading hidden">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                Registering...
+                            </span>
+                        </button>
+                    </form>
+                    <div class="developer-credit">
+                        <i class="fas fa-code"></i>
+                        Developed by Abdullah Fahim
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" class="main-app hidden">
+        <!-- Navigation -->
+        <nav class="app-nav">
+            <div class="nav-container">
+                <div class="nav-left">
+                    <a href="#" class="nav-logo">
+                        <i class="fas fa-car"></i>
+                        Vehicle Tracker
+                    </a>
+                    <div class="nav-menu">
+                        <a href="#" class="nav-item active" data-tab="dashboard">Dashboard</a>
+                        <a href="#" class="nav-item" data-tab="vehicles">Vehicles</a>
+                        <a href="#" class="nav-item" data-tab="drivers">Drivers</a>
+                        <a href="#" class="nav-item" data-tab="routes">Routes</a>
+                    </div>
+                </div>
+                <div class="nav-right">
+                    <div class="search-container">
+                        <input type="text" class="search-input" placeholder="Search drivers, vehicles..." id="searchInput">
+                        <i class="fas fa-search search-icon"></i>
+                    </div>
+                    <button class="notification-btn" id="notificationBtn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge" id="notificationBadge">3</span>
+                    </button>
+                    <div class="user-menu" id="userMenu">
+                        <div class="user-avatar" id="userAvatar">A</div>
+                        <div class="user-name" id="userName">Abdullah</div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Notification Panel -->
+        <div class="notification-panel" id="notificationPanel">
+            <div class="notification-header">
+                <i class="fas fa-bell"></i>
+                Recent Notifications
+            </div>
+            <div class="notification-list" id="notificationList">
+                <!-- Notifications will be inserted here -->
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Tab -->
+            <div id="dashboardTab" class="tab-content active">
+                <!-- Dashboard Cards -->
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-icon blue">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <div class="card-title">Total Vehicles</div>
+                        <div class="card-value" id="totalVehicles">24</div>
+                        <div class="card-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            +2 this week
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="card-icon green">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="card-title">Active Drivers</div>
+                        <div class="card-value" id="activeDrivers">18</div>
+                        <div class="card-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            +1 this week
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="card-icon yellow">
+                            <i class="fas fa-route"></i>
+                        </div>
+                        <div class="card-title">Active Routes</div>
+                        <div class="card-value" id="activeRoutes">12</div>
+                        <div class="card-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            All operational
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="card-icon red">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="card-title">Delayed Vehicles</div>
+                        <div class="card-value" id="delayedVehicles">2</div>
+                        <div class="card-change negative">
+                            <i class="fas fa-arrow-down"></i>
+                            -1 from yesterday
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Current Time Card -->
+                <div class="time-card">
+                    <div class="time-content">
+                        <div class="time-info">
+                            <i class="fas fa-clock time-icon"></i>
+                            <div class="time-details">
+                                <h3 id="currentTime">--:--:--</h3>
+                                <p id="currentDate">Loading...</p>
+                            </div>
+                        </div>
+                        <div class="time-actions">
+                            <button class="btn btn-secondary" onclick="showAddVehicleModal()">
+                                <i class="fas fa-plus"></i>
+                                Add Vehicle
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vehicles Tab -->
+            <div id="vehiclesTab" class="tab-content">
+                <div class="vehicles-grid" id="vehiclesGrid">
+                    <!-- Vehicle cards will be inserted here -->
+                </div>
+            </div>
+
+            <!-- Drivers Tab -->
+            <div id="driversTab" class="tab-content">
+                <div class="drivers-header">
+                    <h2 class="drivers-title">
+                        <i class="fas fa-users"></i>
+                        Driver Management
+                    </h2>
+                    <button class="btn btn-secondary" onclick="showAddDriverModal()">
+                        <i class="fas fa-user-plus"></i>
+                        Add Driver
+                    </button>
+                </div>
+                <div class="drivers-grid" id="driversGrid">
+                    <!-- Driver cards will be inserted here -->
+                </div>
+            </div>
+
+            <!-- Routes Tab -->
+            <div id="routesTab" class="tab-content">
+                <div class="drivers-header">
+                    <h2 class="drivers-title">
+                        <i class="fas fa-route"></i>
+                        Route Management
+                    </h2>
+                    <button class="btn btn-secondary" onclick="showAddRouteModal()">
+                        <i class="fas fa-plus"></i>
+                        Add Route
+                    </button>
+                </div>
+                <div class="routes-info">
+                    <div class="dashboard-card">
+                        <div class="card-icon blue">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                        <div class="card-title">Popular Routes</div>
+                        <div style="margin-top: 1rem;">
+                            <div class="bengali-text" style="margin-bottom: 0.5rem;">১. বান্দেরহাট ↔ দত্তবাড়ি রোড</div>
+                            <div class="bengali-text" style="margin-bottom: 0.5rem;">২. মিরপুর ↔ মতিঝিল</div>
+                            <div class="bengali-text" style="margin-bottom: 0.5rem;">৩. উত্তরা ↔ সদরঘাট</div>
+                            <div class="bengali-text">৪. গুলশান ↔ ধানমন্ডি</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <div class="toast-content">
+            <i class="toast-icon"></i>
+            <div class="toast-text"></div>
+            <button class="toast-close" onclick="hideToast()">×</button>
+        </div>
+    </div>
+
+    <!-- PWA Install Prompt -->
+    <div id="installPrompt" class="install-prompt">
+        <div class="install-content">
+            <i class="fas fa-download"></i>
+            <div class="install-text">
+                <div class="install-title">Install Vehicle Tracker</div>
+                <div class="install-description">Get the full app experience with offline access</div>
+            </div>
+            <button id="installBtn" class="btn btn-small" style="background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.3);">Install</button>
+            <button id="dismissInstall" class="btn btn-text" style="color: rgba(255,255,255,0.8);">×</button>
+        </div>
+    </div>
+
+    <script>
+        // Configuration - YOUR GOOGLE APPS SCRIPT URL IS INCLUDED
+        const CONFIG = {
+            GOOGLE_APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbzdZBr9YbtA4kSjpAWmIuQfSjZZwhIidaFL_5YLQZWHWyGPgYBgpoI0xSo7UeltQ94/exec"
+        };
+
+        // Global variables
+        let currentUser = null;
+        let vehicles = [];
+        let drivers = [];
+        let notifications = [];
+        let deferredPrompt;
+        let searchResults = [];
+
+        // Permanent driver data (stored in localStorage)
+        const permanentDrivers = [
+            {
+                id: "1",
+                name: "মোহাম্মদ রহিম",
+                photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face",
+                mobile: "+৮৮০১৭১২৩৪৫৬৭৮",
+                home: "মিরপুর, ঢাকা",
+                vehicleNumber: "ঢাকা-মেট্রো-গ-১২-৩৪৫৬",
+                licenseNumber: "DL001234",
+                experience: "৫ বছর",
+                rating: 4.8
+            },
+            {
+                id: "2",
+                name: "আব্দুল করিম",
+                photo: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face",
+                mobile: "+৮৮০১৮১২৩৪৫৬৭৮",
+                home: "উত্তরা, ঢাকা",
+                vehicleNumber: "ঢাকা-মেট্রো-খ-৯৮-৭৬৫৪",
+                licenseNumber: "DL001235",
+                experience: "৭ বছর",
+                rating: 4.9
+            },
+            {
+                id: "3",
+                name: "মোহাম্মদ আলী",
+                photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face",
+                mobile: "+৮৮০১৯১২৩৪৫৬৭৮",
+                home: "গুলশান, ঢাকা",
+                vehicleNumber: "ঢাকা-মেট্রো-ঘ-৫৫-৮৮৯৯",
+                licenseNumber: "DL001236",
+                experience: "৩ বছর",
+                rating: 4.7
+            },
+            {
+                id: "4",
+                name: "আব্দুর রহমান",
+                photo: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=100&h=100&fit=crop&crop=face",
+                mobile: "+৮৮০১৬১২৩৪৫৬৭৮",
+                home: "ধানমন্ডি, ঢাকা",
+                vehicleNumber: "ঢাকা-মেট্রো-চ-৭১-১১২২",
+                licenseNumber: "DL001237",
+                experience: "৬ বছর",
+                rating: 4.6
+            },
+            {
+                id: "5",
+                name: "মোহাম্মদ হাসান",
+                photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop&crop=face",
+                mobile: "+৮৮০১৫১২৩৪৫৬৭৮",
+                home: "বনানী, ঢাকা",
+                vehicleNumber: "ঢাকা-মেট্রো-ক-৮৮-৯৯০০",
+                licenseNumber: "DL001238",
+                experience: "৪ বছর",
+                rating: 4.5
+            }
+        ];
+
+        // Sample vehicles data
+        const sampleVehicles = [
+            {
+                id: "1",
+                number: "ঢাকা-মেট্রো-গ-১২-৩৪৫৬",
+                route: "বান্দেরহাট থেকে দত্তবাড়ি রোড",
+                scheduledTime: "08:30",
+                status: "running",
+                driverId: "1",
+                capacity: 12,
+                fuelType: "CNG"
+            },
+            {
+                id: "2",
+                number: "ঢাকা-মেট্রো-খ-৯৮-৭৬৫৪",
+                route: "দত্তবাড়ি রোড থেকে বান্দেরহাট",
+                scheduledTime: "09:15",
+                status: "scheduled",
+                driverId: "2",
+                capacity: 12,
+                fuelType: "CNG"
+            },
+            {
+                id: "3",
+                number: "ঢাকা-মেট্রো-ঘ-৫৫-৮৮৯৯",
+                route: "মিরপুর থেকে মতিঝিল",
+                scheduledTime: "07:45",
+                status: "completed",
+                driverId: "3",
+                capacity: 15,
+                fuelType: "CNG"
+            },
+            {
+                id: "4",
+                number: "ঢাকা-মেট্রো-চ-৭১-১১২২",
+                route: "উত্তরা থেকে সদরঘাট",
+                scheduledTime: "10:00",
+                status: "delayed",
+                driverId: "4",
+                capacity: 12,
+                fuelType: "CNG"
+            }
+        ];
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeApp();
+        });
+
+        async function initializeApp() {
+            showLoadingScreen();
+
+            // Initialize permanent drivers
+            initializePermanentDrivers();
+
+            // Simulate loading time
+            await new Promise(resolve => setTimeout(resolve, 2500));
+
+            // Check if user is registered
+            const savedUser = localStorage.getItem('vehicleTrackingUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showMainApp();
+            } else {
+                showRegistrationScreen();
+            }
+
+            // Initialize data
+            vehicles = [...sampleVehicles];
+            drivers = getPermanentDrivers();
+
+            // Initialize notifications
+            initializeNotifications();
+
+            // Setup event listeners
+            setupEventListeners();
+
+            // Setup PWA
+            setupPWA();
+
+            // Update time
+            updateCurrentTime();
+            setInterval(updateCurrentTime, 1000);
+
+            // Setup vehicle status updates
+            setInterval(updateVehicleStatuses, 60000);
+
+            // Setup notification system
+            setupNotificationSystem();
+
+            hideLoadingScreen();
+        }
+
+        function initializePermanentDrivers() {
+            const existingDrivers = localStorage.getItem('permanentDrivers');
+            if (!existingDrivers) {
+                localStorage.setItem('permanentDrivers', JSON.stringify(permanentDrivers));
+            }
+        }
+
+        function getPermanentDrivers() {
+            const stored = localStorage.getItem('permanentDrivers');
+            return stored ? JSON.parse(stored) : permanentDrivers;
+        }
+
+        function savePermanentDrivers() {
+            localStorage.setItem('permanentDrivers', JSON.stringify(drivers));
+        }
+
+        function initializeNotifications() {
+            notifications = [
+                {
+                    id: 1,
+                    title: "Vehicle Arrived",
+                    message: "ঢাকা-মেট্রো-গ-১২-৩৪৫৬ has arrived at বান্দেরহাট",
+                    time: "2 minutes ago",
+                    type: "arrival",
+                    read: false
+                },
+                {
+                    id: 2,
+                    title: "Schedule Update",
+                    message: "Morning route schedule has been updated",
+                    time: "15 minutes ago",
+                    type: "schedule",
+                    read: false
+                },
+                {
+                    id: 3,
+                    title: "Driver Check-in",
+                    message: "মোহাম্মদ রহিম has started their shift",
+                    time: "1 hour ago",
+                    type: "driver",
+                    read: true
+                }
+            ];
+        }
+
+        function showLoadingScreen() {
+            document.getElementById('loadingScreen').classList.remove('hidden');
+        }
+
+        function hideLoadingScreen() {
+            const loadingScreen = document.getElementById('loadingScreen');
+            loadingScreen.classList.add('fade-out');
+            setTimeout(() => {
+                loadingScreen.classList.add('hidden');
+            }, 500);
+        }
+
+        function showRegistrationScreen() {
+            document.getElementById('registrationScreen').classList.remove('hidden');
+            document.getElementById('mainApp').classList.add('hidden');
+        }
+
+        function showMainApp() {
+            document.getElementById('registrationScreen').classList.add('hidden');
+            document.getElementById('mainApp').classList.remove('hidden');
+
+            if (currentUser) {
+                document.getElementById('userName').textContent = currentUser.firstName;
+                document.getElementById('userAvatar').textContent = currentUser.firstName.charAt(0).toUpperCase();
+            }
+
+            renderDashboard();
+            renderVehicles();
+            renderDrivers();
+            renderNotifications();
+        }
+
+        function setupEventListeners() {
+            // Registration form
+            const registrationForm = document.getElementById('registrationForm');
+            if (registrationForm) {
+                registrationForm.addEventListener('submit', handleRegistration);
+            }
+
+            // Navigation tabs
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const tabName = item.getAttribute('data-tab');
+                    switchTab(tabName);
+                });
+            });
+
+            // Search functionality
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.addEventListener('input', handleSearch);
+            }
+
+            // Notification panel
+            const notificationBtn = document.getElementById('notificationBtn');
+            const notificationPanel = document.getElementById('notificationPanel');
+            
+            if (notificationBtn) {
+                notificationBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    notificationPanel.classList.toggle('show');
+                });
+            }
+
+            // Close notification panel when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!notificationPanel.contains(e.target) && !notificationBtn.contains(e.target)) {
+                    notificationPanel.classList.remove('show');
+                }
+            });
+
+            // PWA install
+            const installBtn = document.getElementById('installBtn');
+            const dismissInstall = document.getElementById('dismissInstall');
+
+            if (installBtn) {
+                installBtn.addEventListener('click', installPWA);
+            }
+
+            if (dismissInstall) {
+                dismissInstall.addEventListener('click', () => {
+                    document.getElementById('installPrompt').classList.remove('show');
+                });
+            }
+        }
+
+        async function handleRegistration(e) {
+            e.preventDefault();
+
+            const formData = new FormData(e.target);
+            const userData = {
+                firstName: formData.get('firstName'),
+                lastName: formData.get('lastName'),
+                email: formData.get('email'),
+                mobile: formData.get('mobile'),
+                timestamp: new Date().toISOString()
+            };
+
+            // Show loading state
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            const btnText = submitBtn.querySelector('.btn-text');
+            const btnLoading = submitBtn.querySelector('.btn-loading');
+
+            btnText.classList.add('hidden');
+            btnLoading.classList.remove('hidden');
+            submitBtn.disabled = true;
+
+            try {
+                // Save to localStorage first
+                localStorage.setItem('vehicleTrackingUser', JSON.stringify(userData));
+                currentUser = userData;
+
+                // Send to Google Sheets with proper method
+                await sendToGoogleSheets(userData);
+
+                // Show success message
+                showToast('Registration Successful!', `Welcome ${userData.firstName}! Your details have been saved to Google Sheets.`, 'success');
+
+                // Switch to main app
+                setTimeout(() => {
+                    showMainApp();
+                }, 2000);
+
+            } catch (error) {
+                console.error('Registration error:', error);
+                showToast('Registration Completed', `Welcome ${userData.firstName}! Data saved locally. Google Sheets sync will retry automatically.`, 'info');
+
+                setTimeout(() => {
+                    showMainApp();
+                }, 2000);
+
+            } finally {
+                // Reset button state
+                btnText.classList.remove('hidden');
+                btnLoading.classList.add('hidden');
+                submitBtn.disabled = false;
+            }
+        }
+
+        async function sendToGoogleSheets(userData) {
+            if (!CONFIG.GOOGLE_APPS_SCRIPT_URL) {
+                throw new Error('Google Apps Script URL not configured');
+            }
+
+            try {
+                // Use proper method for Google Apps Script
+                const response = await fetch(CONFIG.GOOGLE_APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', // Important for Google Apps Script
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        action: 'addUser',
+                        data: userData
+                    })
+                });
+
+                // With no-cors mode, we can't read the response
+                // We'll assume success if no error is thrown
+                console.log('Data sent to Google Sheets successfully');
+                return { success: true };
+
+            } catch (error) {
+                console.error('Google Sheets error:', error);
+                throw error;
+            }
+        }
+
+        function switchTab(tabName) {
+            // Update navigation
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`${tabName}Tab`).classList.add('active');
+
+            // Update data based on active tab
+            if (tabName === 'vehicles') {
+                renderVehicles();
+            } else if (tabName === 'drivers') {
+                renderDrivers();
+            } else if (tabName === 'dashboard') {
+                renderDashboard();
+            }
+        }
+
+        function handleSearch(e) {
+            const query = e.target.value.toLowerCase();
+            
+            if (query.length < 2) {
+                searchResults = [];
+                return;
+            }
+
+            // Search in drivers and vehicles
+            searchResults = [
+                ...drivers.filter(driver => 
+                    driver.name.toLowerCase().includes(query) ||
+                    driver.mobile.includes(query) ||
+                    driver.vehicleNumber.toLowerCase().includes(query)
+                ),
+                ...vehicles.filter(vehicle => 
+                    vehicle.number.toLowerCase().includes(query) ||
+                    vehicle.route.toLowerCase().includes(query)
+                )
+            ];
+
+            // Filter current view based on search
+            if (document.getElementById('driversTab').classList.contains('active')) {
+                renderDrivers(query);
+            } else if (document.getElementById('vehiclesTab').classList.contains('active')) {
+                renderVehicles(query);
+            }
+        }
+
+        function renderDashboard() {
+            // Update dashboard statistics
+            document.getElementById('totalVehicles').textContent = vehicles.length;
+            document.getElementById('activeDrivers').textContent = drivers.length;
+            document.getElementById('activeRoutes').textContent = [...new Set(vehicles.map(v => v.route))].length;
+            document.getElementById('delayedVehicles').textContent = vehicles.filter(v => v.status === 'delayed').length;
+        }
+
+        function renderVehicles(searchQuery = '') {
+            const vehiclesGrid = document.getElementById('vehiclesGrid');
+            if (!vehiclesGrid) return;
+
+            let filteredVehicles = vehicles;
+            
+            if (searchQuery) {
+                filteredVehicles = vehicles.filter(vehicle => 
+                    vehicle.number.toLowerCase().includes(searchQuery) ||
+                    vehicle.route.toLowerCase().includes(searchQuery)
+                );
+            }
+
+            vehiclesGrid.innerHTML = filteredVehicles.map(vehicle => {
+                const driver = drivers.find(d => d.id === vehicle.driverId);
+                return createVehicleCard(vehicle, driver);
+            }).join('');
+        }
+
+        function createVehicleCard(vehicle, driver) {
+            const statusText = getStatusText(vehicle.status);
+            const statusClass = `status-${vehicle.status}`;
+
+            return `
+                <div class="vehicle-card" onclick="showVehicleDetails('${vehicle.id}')">
+                    <div class="vehicle-header">
+                        <div>
+                            <div class="vehicle-number bengali-text">${vehicle.number}</div>
+                            <div class="vehicle-route bengali-text">${vehicle.route}</div>
+                        </div>
+                        <div class="status-badge ${statusClass}">${statusText}</div>
+                    </div>
+                    
+                    <div class="vehicle-info">
+                        <i class="fas fa-clock"></i>
+                        <span>Scheduled: ${vehicle.scheduledTime}</span>
+                    </div>
+                    
+                    <div class="vehicle-info">
+                        <i class="fas fa-users"></i>
+                        <span>Capacity: ${vehicle.capacity} passengers</span>
+                    </div>
+                    
+                    ${driver ? `
+                        <div class="driver-info">
+                            <div class="driver-avatar">
+                                ${driver.photo ? `<img src="${driver.photo}" alt="${driver.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">` : ''}
+                                <div style="display: ${driver.photo ? 'none' : 'flex'}; align-items: center; justify-content: center; width: 100%; height: 100%; font-weight: 700;">${driver.name.charAt(0)}</div>
+                            </div>
+                            <div class="driver-details">
+                                <div class="driver-name bengali-text">${driver.name}</div>
+                                <div class="driver-mobile bengali-text">${driver.mobile}</div>
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function renderDrivers(searchQuery = '') {
+            const driversGrid = document.getElementById('driversGrid');
+            if (!driversGrid) return;
+
+            let filteredDrivers = drivers;
+            
+            if (searchQuery) {
+                filteredDrivers = drivers.filter(driver => 
+                    driver.name.toLowerCase().includes(searchQuery) ||
+                    driver.mobile.includes(searchQuery) ||
+                    driver.vehicleNumber.toLowerCase().includes(searchQuery)
+                );
+            }
+
+            driversGrid.innerHTML = filteredDrivers.map(driver => createDriverCard(driver)).join('');
+        }
+
+        function createDriverCard(driver) {
+            return `
+                <div class="driver-card" onclick="showDriverDetails('${driver.id}')">
+                    <div class="driver-card-avatar">
+                        ${driver.photo ? `<img src="${driver.photo}" alt="${driver.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">` : ''}
+                        <div style="display: ${driver.photo ? 'none' : 'flex'}; align-items: center; justify-content: center; width: 100%; height: 100%; font-size: 2rem; font-weight: 700;">${driver.name.charAt(0)}</div>
+                    </div>
+                    <div class="driver-card-name bengali-text">${driver.name}</div>
+                    <div class="driver-card-vehicle bengali-text">Vehicle: ${driver.vehicleNumber}</div>
+                    
+                    <div class="driver-card-info">
+                        <div class="driver-info-item">
+                            <i class="fas fa-phone"></i>
+                            <span class="bengali-text">${driver.mobile}</span>
+                        </div>
+                        <div class="driver-info-item">
+                            <i class="fas fa-home"></i>
+                            <span class="bengali-text">${driver.home}</span>
+                        </div>
+                        <div class="driver-info-item">
+                            <i class="fas fa-id-card"></i>
+                            <span class="bengali-text">License: ${driver.licenseNumber || 'N/A'}</span>
+                        </div>
+                        <div class="driver-info-item">
+                            <i class="fas fa-star"></i>
+                            <span>Rating: ${driver.rating || 'N/A'}/5.0</span>
+                        </div>
+                        <div class="driver-info-item">
+                            <i class="fas fa-calendar"></i>
+                            <span class="bengali-text">Experience: ${driver.experience || 'N/A'}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderNotifications() {
+            const notificationList = document.getElementById('notificationList');
+            const notificationBadge = document.getElementById('notificationBadge');
+            
+            if (!notificationList) return;
+
+            const unreadCount = notifications.filter(n => !n.read).length;
+            notificationBadge.textContent = unreadCount;
+            notificationBadge.style.display = unreadCount > 0 ? 'block' : 'none';
+
+            notificationList.innerHTML = notifications.map(notification => `
+                <div class="notification-item ${notification.read ? '' : 'unread'}" onclick="markNotificationRead(${notification.id})">
+                    <div class="notification-title">${notification.title}</div>
+                    <div class="notification-message">${notification.message}</div>
+                    <div class="notification-time">${notification.time}</div>
+                </div>
+            `).join('');
+        }
+
+        function markNotificationRead(id) {
+            const notification = notifications.find(n => n.id === id);
+            if (notification) {
+                notification.read = true;
+                renderNotifications();
+            }
+        }
+
+        function getStatusText(status) {
+            const statusMap = {
+                'running': 'চলমান',
+                'scheduled': 'নির্ধারিত',
+                'delayed': 'বিলম্বিত',
+                'completed': 'সম্পন্ন'
+            };
+            return statusMap[status] || 'অজানা';
+        }
+
+        function updateCurrentTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            });
+            
+            const dateString = now.toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            const currentTimeElement = document.getElementById('currentTime');
+            const currentDateElement = document.getElementById('currentDate');
+            
+            if (currentTimeElement) {
+                currentTimeElement.textContent = timeString;
+            }
+            
+            if (currentDateElement) {
+                currentDateElement.textContent = dateString;
+            }
+        }
+
+        function showToast(title, message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastIcon = toast.querySelector('.toast-icon');
+            const toastText = toast.querySelector('.toast-text');
+
+            // Set icon and class based on type
+            toast.className = `toast ${type}`;
+            
+            if (type === 'success') {
+                toastIcon.className = 'toast-icon fas fa-check-circle';
+            } else if (type === 'error') {
+                toastIcon.className = 'toast-icon fas fa-exclamation-circle';
+            } else if (type === 'info') {
+                toastIcon.className = 'toast-icon fas fa-info-circle';
+            }
+
+            toastText.innerHTML = `<strong>${title}</strong><br>${message}`;
+
+            toast.classList.add('show');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 5000);
+        }
+
+        function hideToast() {
+            document.getElementById('toast').classList.remove('show');
+        }
+
+        function setupPWA() {
+            // Register service worker
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register(createServiceWorkerBlob())
+                    .then(registration => {
+                        console.log('SW registered: ', registration);
+                        
+                        // Request notification permission
+                        if ('Notification' in window) {
+                            Notification.requestPermission().then(permission => {
+                                if (permission === 'granted') {
+                                    console.log('Notification permission granted');
+                                }
+                            });
+                        }
+                    })
+                    .catch(registrationError => {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            }
+
+            // Handle install prompt
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+
+                // Show install prompt after a delay
+                setTimeout(() => {
+                    document.getElementById('installPrompt').classList.add('show');
+                }, 10000);
+            });
+
+            // Handle app installed
+            window.addEventListener('appinstalled', () => {
+                console.log('PWA was installed');
+                document.getElementById('installPrompt').classList.remove('show');
+                showToast('App Installed', 'Vehicle Tracker has been installed successfully!', 'success');
+            });
+        }
+
+        function createServiceWorkerBlob() {
+            const swCode = `
+                const CACHE_NAME = 'vehicle-tracker-v2';
+                const urlsToCache = [
+                    '/',
+                    '/index.html'
+                ];
+
+                self.addEventListener('install', (event) => {
+                    event.waitUntil(
+                        caches.open(CACHE_NAME)
+                            .then((cache) => cache.addAll(urlsToCache))
+                    );
+                    self.skipWaiting();
+                });
+
+                self.addEventListener('fetch', (event) => {
+                    event.respondWith(
+                        caches.match(event.request)
+                            .then((response) => {
+                                return response || fetch(event.request);
+                            })
+                    );
+                });
+
+                self.addEventListener('activate', (event) => {
+                    event.waitUntil(
+                        caches.keys().then((cacheNames) => {
+                            return Promise.all(
+                                cacheNames.map((cacheName) => {
+                                    if (cacheName !== CACHE_NAME) {
+                                        return caches.delete(cacheName);
+                                    }
+                                })
+                            );
+                        })
+                    );
+                    self.clients.claim();
+                });
+
+                // Handle push notifications
+                self.addEventListener('push', (event) => {
+                    const options = {
+                        body: event.data ? event.data.text() : 'Vehicle update available',
+                        icon: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiB2aWV3Qm94PSIwIDAgMTkyIDE5MiI+PHJlY3QgeD0iNDgiIHk9IjQ4IiB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHJ4PSIxMiIgZmlsbD0iIzI1NjNlYiIvPjx0ZXh0IHg9IjQ4IiB5PSI2NCIgZmlsbD0iI3doaXRlIiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5WZWhpY2xlPC90ZXh0Pjwvc3ZnPg==',
+                        badge: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiB2aWV3Qm94PSIwIDAgMTkyIDE5MiI+PHJlY3QgeD0iNDgiIHk9IjQ4IiB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHJ4PSIxMiIgZmlsbD0iIzI1NjNlYiIvPjx0ZXh0IHg9IjQ4IiB5PSI2NCIgZmlsbD0iI3doaXRlIiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5WZWhpY2xlPC90ZXh0Pjwvc3ZnPg==',
+                        vibrate: [100, 50, 100],
+                        data: {
+                            dateOfArrival: Date.now(),
+                            primaryKey: 1
+                        },
+                        actions: [
+                            {
+                                action: 'explore',
+                                title: 'View Details',
+                                icon: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiB2aWV3Qm94PSIwIDAgMTkyIDE5MiI+PHJlY3QgeD0iNDgiIHk9IjQ4IiB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHJ4PSIxMiIgZmlsbD0iIzI1NjNlYiIvPjx0ZXh0IHg9IjQ4IiB5PSI2NCIgZmlsbD0iI3doaXRlIiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5WZWhpY2xlPC90ZXh0Pjwvc3ZnPg=='
+                            },
+                            {
+                                action: 'close',
+                                title: 'Close',
+                                icon: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiB2aWV3Qm94PSIwIDAgMTkyIDE5MiI+PHJlY3QgeD0iNDgiIHk9IjQ4IiB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHJ4PSIxMiIgZmlsbD0iIzI1NjNlYiIvPjx0ZXh0IHg9IjQ4IiB5PSI2NCIgZmlsbD0iI3doaXRlIiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5WZWhpY2xlPC90ZXh0Pjwvc3ZnPg=='
+                            }
+                        ]
+                    };
+
+                    event.waitUntil(self.registration.showNotification('Vehicle Tracker', options));
+                });
+
+                // Handle notification clicks
+                self.addEventListener('notificationclick', (event) => {
+                    event.notification.close();
+
+                    if (event.action === 'explore') {
+                        event.waitUntil(clients.openWindow('/'));
+                    }
+                });
+            `;
+
+            const blob = new Blob([swCode],
